@@ -3,7 +3,7 @@
 **Batch background removal, entirely offline.**
 
 [![GitHub Release](https://img.shields.io/github/v/release/longweekendlabs/bg-remover?style=flat-square)](https://github.com/longweekendlabs/bg-remover/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20Linux%20x64-lightgrey?style=flat-square)](https://github.com/longweekendlabs/bg-remover/releases/latest)
 
 Drag in a folder of character sprites and get clean transparent PNGs back. BG Remover was built for visual novel developers cutting out hundreds of sprites at a time, and it does that work on your own machine: no cloud API, no account, no per-image cost, no watermark.
@@ -46,7 +46,7 @@ Windows and Linux x64 builds are on the [releases page](https://github.com/longw
 
 ## License
 
-MIT License. See [LICENSE](LICENSE). Free and open source: no licence key, no trial, no subscription.
+GNU General Public License v3.0. See [LICENSE](LICENSE). Free and open source: no licence key, no trial, no subscription. BG Remover is built on PyQt6, which is GPL-licensed, so the app is GPL too.
 
 © 2026 Long Weekend Labs
 

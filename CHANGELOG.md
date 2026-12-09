@@ -9,7 +9,8 @@ All notable changes to BG Remover are listed here, newest first.
 - The README is now a product page with screenshots, and feedback goes through GitHub Issues.
 
 ### Added
-- MIT `LICENSE` file.
+- `LICENSE` file: BG Remover is licensed under GPL-3.0, because the PyQt6 toolkit it is built on
+  is GPL-licensed.
 
 ## [1.2.2] - 2026-03-04
 

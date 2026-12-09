@@ -108,7 +108,8 @@ class AboutDialog(QDialog):
             "AI-powered batch background removal — 100% offline.\n"
             "Drop your sprites and art; get clean transparent PNGs\n"
             "without cloud APIs, subscriptions, or watermarks.\n\n"
-            "Built with: Python · PyQt6 · rembg · BiRefNet · ISNet · U²Net"
+            "Built with: Python · PyQt6 · rembg · BiRefNet · ISNet · U²Net\n"
+            "Free and open source · GPL-3.0"
         )
         desc_lbl.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         desc_lbl.setStyleSheet("color: #999; font-size: 10px;")

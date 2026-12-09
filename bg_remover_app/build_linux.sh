@@ -120,7 +120,7 @@ Name:       ${PKG_NAME}
 Version:    ${VERSION}
 Release:    1%{?dist}
 Summary:    AI-powered batch background removal — 100%% offline
-License:    MIT
+License:    GPL-3.0-only
 BuildArch:  x86_64
 
 %description
