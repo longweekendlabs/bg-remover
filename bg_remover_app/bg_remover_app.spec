@@ -25,7 +25,7 @@ a = Analysis(
     datas=[
         ("icons/icon.png",                 "icons"),
         ("icons/icon.ico",                 "icons"),
-        ("icons/LongWeekendLabs.logo.jpg", "icons"),
+        ("icons/long-weekend-labs-logo.png", "icons"),
     ] + rembg_datas + scipy_datas + meta_datas,
     hiddenimports=rembg_hidden + scipy_hidden + [
         "PIL._tkinter_finder",

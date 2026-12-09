@@ -14,6 +14,7 @@ from PyQt6.QtGui import QPixmap, QFont
 from PyQt6.QtCore import Qt
 
 from version import __version__, __app_name__, __org_name__, __copyright__
+import lwl_support
 
 _GITHUB_URL = "https://github.com/longweekendlabs/bg-remover"
 
@@ -53,7 +54,7 @@ class AboutDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle(f"About {__app_name__}")
-        self.setFixedWidth(440)
+        self.setFixedWidth(460)
         self.setModal(True)
         self._build()
 
@@ -63,11 +64,13 @@ class AboutDialog(QDialog):
         layout.setSpacing(12)
 
         # ── Logo ─────────────────────────────────────────────────────────────
-        logo_path = _resource_path(os.path.join("icons", "LongWeekendLabs.logo.jpg"))
+        logo_path = _resource_path(os.path.join("icons", "long-weekend-labs-logo.png"))
         if os.path.exists(logo_path):
+            ratio = self.devicePixelRatioF()
             logo_pm = QPixmap(logo_path).scaledToWidth(
-                200, Qt.TransformationMode.SmoothTransformation
+                round(140 * ratio), Qt.TransformationMode.SmoothTransformation
             )
+            logo_pm.setDevicePixelRatio(ratio)
             logo_lbl = QLabel()
             logo_lbl.setPixmap(logo_pm)
             logo_lbl.setAlignment(Qt.AlignmentFlag.AlignHCenter)
@@ -80,6 +83,7 @@ class AboutDialog(QDialog):
         f.setBold(True)
         name_lbl.setFont(f)
         name_lbl.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        name_lbl.setStyleSheet("font-size: 22px; font-weight: 700;")
         layout.addWidget(name_lbl)
 
         # ── Version ───────────────────────────────────────────────────────────
@@ -88,13 +92,13 @@ class AboutDialog(QDialog):
         f2.setPointSize(11)
         ver_lbl.setFont(f2)
         ver_lbl.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        ver_lbl.setStyleSheet("color: #888;")
+        ver_lbl.setStyleSheet("color: #c8c8c8;")
         layout.addWidget(ver_lbl)
 
         # ── Org / copyright ───────────────────────────────────────────────────
         org_lbl = QLabel(f"{__org_name__}\n{__copyright__}")
         org_lbl.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        org_lbl.setStyleSheet("color: #aaa; font-size: 11px;")
+        org_lbl.setStyleSheet("color: #c8c8c8; font-size: 12px;")
         layout.addWidget(org_lbl)
 
         # ── Divider ───────────────────────────────────────────────────────────
@@ -105,16 +109,32 @@ class AboutDialog(QDialog):
 
         # ── Description ───────────────────────────────────────────────────────
         desc_lbl = QLabel(
-            "AI-powered batch background removal — 100% offline.\n"
+            "AI-powered batch background removal, 100% offline.\n"
             "Drop your sprites and art; get clean transparent PNGs\n"
             "without cloud APIs, subscriptions, or watermarks.\n\n"
             "Built with: Python · PyQt6 · rembg · BiRefNet · ISNet · U²Net\n"
             "Free and open source · GPL-3.0"
         )
         desc_lbl.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        desc_lbl.setStyleSheet("color: #999; font-size: 10px;")
+        desc_lbl.setStyleSheet("color: #b8b8b8; font-size: 11px;")
         desc_lbl.setWordWrap(True)
         layout.addWidget(desc_lbl)
+
+        # ── Links ─────────────────────────────────────────────────────────────
+        links_lbl = QLabel(
+            '<a style="color: #7fa8e6;" href="https://longweekendlabs.app/apps/batch-background-remover/">'
+            'longweekendlabs.app/apps/batch-background-remover</a><br>'
+            f'<a style="color: #7fa8e6;" href="{_GITHUB_URL}/issues">Report a problem on GitHub</a>'
+        )
+        links_lbl.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        links_lbl.setStyleSheet("font-size: 12px;")
+        links_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.LinksAccessibleByMouse)
+        links_lbl.linkActivated.connect(_open_url)
+        layout.addWidget(links_lbl)
+
+        # ── Support ───────────────────────────────────────────────────────────
+        lwl_support.configure(__app_name__, "#2d5a9f", open_url=_open_url)
+        layout.addWidget(lwl_support.SupportBox(self, reminders=False))
 
         # ── Buttons ───────────────────────────────────────────────────────────
         btn_row = QHBoxLayout()

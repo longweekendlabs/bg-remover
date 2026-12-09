@@ -5,10 +5,12 @@ All notable changes to BG Remover are listed here, newest first.
 ## [Unreleased]
 
 ### Changed
+- About shows the new round Long Weekend Labs logo, a link to its page and the issue tracker, and its text is easier to read on the dark theme.
 - Linux packages name the Long Weekend Labs GitHub noreply address as maintainer.
 - The README is now a product page with screenshots, and feedback goes through GitHub Issues.
 
 ### Added
+- A Support section in About: the app stays free, and a Buy me a coffee button opens GitHub Sponsors.
 - `LICENSE` file: BG Remover is licensed under GPL-3.0, because the PyQt6 toolkit it is built on
   is GPL-licensed.
 
