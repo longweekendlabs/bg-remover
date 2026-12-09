@@ -4,6 +4,8 @@ All notable changes to BG Remover are listed here, newest first.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-09
+
 ### Changed
 - About shows the new round Long Weekend Labs logo, a link to its page and the issue tracker, and its text is easier to read on the dark theme.
 - Linux packages name the Long Weekend Labs GitHub noreply address as maintainer.

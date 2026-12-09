@@ -14,7 +14,7 @@ History:
             portfolio; bundle pymatting dist-info (importlib.metadata crash fix)
 """
 
-__version__   = "1.2.2"
+__version__   = "1.3.0"
 __app_name__  = "BG Remover"
 __org_name__  = "Long Weekend Labs"
 __copyright__ = "© 2026 Long Weekend Labs"
